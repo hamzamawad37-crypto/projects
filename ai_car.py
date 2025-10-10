@@ -18,7 +18,6 @@ class CustomCNN(BaseFeaturesExtractor):
             nn.ReLU(),
             nn.Flatten()
         )
-        # احسب حجم الإخراج بعد الطبقات السابقة
         with th.no_grad():
             n_flatten = self.cnn(
                 th.as_tensor(observation_space.sample()[None]).float()
@@ -69,11 +68,11 @@ while True:
         def step(self, action):
             if self.done:
                 raise Exception("Episode has ended. Please reset the environment.")
-            # تحديث الحالة بناءً على الإجراء (action)
-            # هنا يمكنك إضافة منطق محاكاة السيارة
+            
             reward = 0.0
             self.done = np.random.rand() > 0.95
             return self.state, reward, self.done, {}
 
 
        
+
